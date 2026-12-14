@@ -8180,7 +8180,10 @@ soon as the trigger condition is satisfied (all hard dependencies has <code>NEW_
 <p><strong>5.3 Job Triggering via Databricks API</strong></p>
 <p>For jobs that pass dependency validation:</p>
 <ul>
-<li>Trigger the corresponding <code>trigger_job_id</code> via Databricks Job Run API.</li>
+<li>Trigger the corresponding <code>trigger_job_id</code> via Databricks Job Run API.<ul>
+<li>The job is triggered only with its <code>job_id</code> (no parameters), so it runs with its default parameters (task parameters or job parameters).</li>
+</ul>
+</li>
 <li>Immediately update the control table:<ul>
 <li><code>status</code> → <code>IN_PROGRESS</code>.</li>
 <li><code>job_start_timestamp</code> → current timestamp.</li>
